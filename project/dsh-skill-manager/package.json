@@ -1,0 +1,27 @@
+{
+  "name": "dsh-skill-manager",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A DSH desktop plugin for organizing skills and plugin references.",
+  "main": "./index.js",
+  "files": [
+    "catalog/dsh-plugin.json",
+    "index.js",
+    "client.js",
+    "src/"
+  ],
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
