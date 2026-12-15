@@ -19,6 +19,9 @@ function resolveEngineRoot() {
   const packaged = path.join(moduleDirectory, '..', '.engine-bundle')
   if (fs.existsSync(path.join(packaged, 'skillmerge', '__main__.py'))) return packaged
 
+  const vendored = path.join(moduleDirectory, '..', 'engine-source')
+  if (fs.existsSync(path.join(vendored, 'skillmerge', '__main__.py'))) return vendored
+
   const checkout = path.resolve(moduleDirectory, '..', '..')
   if (fs.existsSync(path.join(checkout, 'skillmerge', '__main__.py'))) return checkout
   throw new Error('SkillMergeStudio engine files are missing; install the packaged DSH plugin build')

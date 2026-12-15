@@ -19,7 +19,7 @@ The plugin catalog remains informational only: it does not install, enable, or m
 - `index.js` — registers the authenticated local catalog API with the DSH host.
 - `client.js` — contributes the management page to DSH settings.
 - `src/` — DSH API, local catalog storage, and a supervised Python engine.
-- `.engine-bundle/` — generated self-contained copy of SkillMergeStudio's Python modules, web assets, and platform definitions, included in npm packages.
+- `engine-source/` — vendored Python modules, web assets, and platform definitions for standalone development; npm packages receive a generated `.engine-bundle/`.
 
 The plugin registers an authenticated `webServer` route and a settings section. The Python engine binds only to `127.0.0.1`; the plugin proxies only an explicit allowlist of the engine's application API paths.
 
@@ -37,4 +37,4 @@ node --check src/store.js
 node --check client.js
 ```
 
-`npm pack` automatically bundles the engine from the neighboring `project/` source tree, producing a self-contained DSH plugin package. The client expects DSH's `react`, `slots`, and `locale` services. Installation and runtime loading still depend on the target DSH build's plugin loader.
+`npm pack` automatically bundles the engine from `engine-source/` when present, or from the neighboring `project/` source tree in the monorepo. The client expects DSH's `react`, `slots`, and `locale` services. Installation and runtime loading still depend on the target DSH build's plugin loader.

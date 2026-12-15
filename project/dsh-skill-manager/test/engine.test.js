@@ -40,9 +40,14 @@ async function waitForJob(engine, id) {
 test('runs the SkillMergeStudio scan-to-DeepSeek-export flow inside the DSH plugin', async t => {
   const dataDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-skill-merge-engine-'))
   const skillsDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-skill-merge-fixture-'))
+  const pluginRoot = fileURLToPath(new URL('..', import.meta.url))
+  const vendoredEngineRoot = path.join(pluginRoot, 'engine-source')
+  const engineRoot = fs.existsSync(path.join(vendoredEngineRoot, 'skillmerge', '__main__.py'))
+    ? vendoredEngineRoot
+    : path.resolve(pluginRoot, '..')
   const engine = new SkillMergeEngine({
     dataDirectory,
-    engineRoot: path.resolve(fileURLToPath(new URL('..', import.meta.url)), '..'),
+    engineRoot,
   })
   t.after(async () => {
     await engine.close()
