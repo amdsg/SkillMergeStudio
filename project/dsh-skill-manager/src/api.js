@@ -47,11 +47,16 @@ function routeParts(url) {
   }
 }
 
-export function createApiHandler({ store, logger = console }) {
+export function createApiHandler({ store, engine, logger = console }) {
   return async function handle(req, res) {
     try {
       const url = new URL(req.url ?? '/', 'http://localhost')
       const method = String(req.method ?? 'GET').toUpperCase()
+      const marker = url.pathname.indexOf(PREFIX)
+      const pathname = marker >= 0 ? url.pathname.slice(marker + PREFIX.length) : url.pathname
+      if (pathname.startsWith('/engine/')) {
+        return await engine.proxy(req, res, pathname)
+      }
       const parts = routeParts(url)
 
       if (parts.length === 1 && parts[0] === 'catalog' && method === 'GET') {

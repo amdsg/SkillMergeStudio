@@ -76,3 +76,30 @@ test('imports backups atomically', async t => {
   assert.equal(imported.status, 200)
   assert.equal(imported.body.skills.length, 1)
 })
+
+test('routes SkillMergeStudio API requests through the supervised engine', async t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-skill-manager-api-'))
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
+  const calls = []
+  const engine = {
+    async proxy(request, response, pathname) {
+      calls.push({ method: request.method, pathname })
+      response.writeHead(200)
+      response.end('engine response')
+    },
+  }
+  const handler = createApiHandler({
+    store: new CatalogStore({ directory }),
+    engine,
+    logger: { error() {} },
+  })
+  const request = Readable.from([])
+  request.method = 'GET'
+  request.url = '/api/dsh-skill-manager/engine/api/health'
+  request.headers = {}
+  let responseBody
+  await handler(request, { writeHead() {}, end(value) { responseBody = value } })
+
+  assert.equal(responseBody, 'engine response')
+  assert.deepEqual(calls, [{ method: 'GET', pathname: '/engine/api/health' }])
+})

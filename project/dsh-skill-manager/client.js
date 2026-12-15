@@ -11,6 +11,32 @@ window.__ModuleLoader__.load({
     const DICT = {
       zh: {
         nav: '技能与插件',
+        studio: 'SkillMerge 工作台',
+        scanRoots: '扫描目录（每行一个）',
+        scan: '扫描技能',
+        refreshSkills: '刷新技能',
+        noEngineSkills: '暂无已扫描技能',
+        select: '选择',
+        mergeName: '合并产物名称',
+        platform: '导出目标',
+        previewMerge: '预览合并',
+        createMerge: '合并所选技能',
+        exportDeepSeek: '导出 DeepSeek 包',
+        engineStarting: '正在启动 SkillMergeStudio 引擎…',
+        engineReady: '本地引擎已连接',
+        scanQueued: '扫描任务已提交',
+        mergeQueued: '合并任务已提交',
+        exportQueued: '正在生成 DeepSeek 技能包',
+        jobRunning: '处理中',
+        previewReady: '预览就绪',
+        scanRequired: '先选择至少一个扫描目录。',
+        mergeRequired: '至少选择一个技能。',
+        selected: '已选择',
+        sourceCount: '个来源',
+        sections: '章节数',
+        warnings: '提示',
+        openDownload: '下载包',
+        engineUnavailable: '引擎不可用',
         title: '技能工作台',
         subtitle: '把常用 Skill 收纳成库，整理插件来源与状态。',
         local: '本地管理',
@@ -58,6 +84,32 @@ window.__ModuleLoader__.load({
       },
       en: {
         nav: 'Skills & plugins',
+        studio: 'SkillMerge workspace',
+        scanRoots: 'Scan directories (one per line)',
+        scan: 'Scan skills',
+        refreshSkills: 'Refresh skills',
+        noEngineSkills: 'No scanned skills yet',
+        select: 'Select',
+        mergeName: 'Merged skill name',
+        platform: 'Export target',
+        previewMerge: 'Preview merge',
+        createMerge: 'Merge selected skills',
+        exportDeepSeek: 'Export DeepSeek package',
+        engineStarting: 'Starting SkillMergeStudio engine…',
+        engineReady: 'Local engine connected',
+        scanQueued: 'Scan job submitted',
+        mergeQueued: 'Merge job submitted',
+        exportQueued: 'Building DeepSeek skill package',
+        jobRunning: 'Working',
+        previewReady: 'Preview ready',
+        scanRequired: 'Choose at least one scan directory first.',
+        mergeRequired: 'Select at least one skill.',
+        selected: 'Selected',
+        sourceCount: 'sources',
+        sections: 'Sections',
+        warnings: 'Warnings',
+        openDownload: 'Download package',
+        engineUnavailable: 'Engine unavailable',
         title: 'Skill workspace',
         subtitle: 'Keep useful skills organized and track plugin references.',
         local: 'Local library',
@@ -147,8 +199,21 @@ window.__ModuleLoader__.load({
       .dsm-field textarea{min-height:100px;resize:vertical}.dsm-field textarea.content{min-height:230px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
       .dsm-form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
       .dsm-error{padding:11px 13px;border-radius:10px;background:#fff0ee;color:#a5281b}
+      .dsm-studio{display:grid;gap:14px;padding:18px;border:1px solid var(--dsm-border);border-radius:14px;background:var(--dsm-panel)}
+      .dsm-studio-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+      .dsm-studio-head h3{margin:0;font-size:17px}.dsm-studio-head p{margin:3px 0 0;color:var(--dsm-muted);font-size:12px}
+      .dsm-studio-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .dsm-studio-skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;max-height:340px;overflow:auto}
+      .dsm-studio-skill{display:flex;align-items:flex-start;gap:9px;padding:11px;border:1px solid var(--dsm-border);border-radius:10px;cursor:pointer}
+      .dsm-studio-skill input{margin-top:4px;accent-color:var(--dsm-accent)}
+      .dsm-studio-skill span{min-width:0}.dsm-studio-skill strong,.dsm-studio-skill small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .dsm-studio-skill small{margin-top:3px;color:var(--dsm-muted);font-size:11px}
+      .dsm-studio-merge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:14px;border-top:1px solid var(--dsm-border)}
+      .dsm-studio-merge .dsm-studio-actions{grid-column:1/-1;justify-content:flex-end}
+      .dsm-preview{display:flex;gap:16px;flex-wrap:wrap;padding:12px;border-radius:10px;background:var(--dsm-soft);font-size:12px}
+      .dsm-muted{color:var(--dsm-muted);font-size:12px}
       .dsm-hidden{display:none!important}.dsm-root :focus-visible{outline:2px solid var(--dsm-accent);outline-offset:2px}
-      @media(max-width:700px){.dsm-shell{padding:14px}.dsm-hero{display:block;padding:18px}.dsm-hero-actions{justify-content:flex-start;margin-top:16px}.dsm-toolbar{align-items:stretch;flex-direction:column}.dsm-search{width:100%}.dsm-stats{gap:7px}.dsm-stat{padding:12px}.dsm-stat strong{font-size:20px}.dsm-stat span{font-size:11px}}
+      @media(max-width:700px){.dsm-shell{padding:14px}.dsm-hero{display:block;padding:18px}.dsm-hero-actions{justify-content:flex-start;margin-top:16px}.dsm-toolbar{align-items:stretch;flex-direction:column}.dsm-search{width:100%}.dsm-stats{gap:7px}.dsm-stat{padding:12px}.dsm-stat strong{font-size:20px}.dsm-stat span{font-size:11px}.dsm-studio-head{align-items:flex-start;flex-direction:column}.dsm-studio-merge{grid-template-columns:1fr}}
       @media(prefers-color-scheme:dark){.dsm-status{background:#263244;color:#bdc9d8}.dsm-status.enabled{background:#123a2a;color:#8ee0b2}.dsm-status.review{background:#4a351b;color:#f7c66c}.dsm-error{background:#461f1d;color:#ffb4a9}}
     `
 
@@ -179,6 +244,50 @@ window.__ModuleLoader__.load({
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(value),
       })
+    }
+
+    async function studioApi(path, method = 'GET', value = undefined) {
+      const options = method === 'GET' ? {} : {
+        method,
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(value ?? {}),
+      }
+      const payload = await api(`/engine${path}`, options)
+      if (payload?.ok !== true) throw new Error(payload?.error?.message ?? payload?.error ?? 'SkillMergeStudio request failed')
+      return payload.data
+    }
+
+    async function studioDownload(path, filename) {
+      const base = new URL('api/dsh-skill-manager', document.baseURI).pathname
+      const response = await fetch(`${base}/engine${path}`, {
+        credentials: 'same-origin',
+        cache: 'no-store',
+        redirect: 'error',
+      })
+      if (!response.ok) {
+        let payload = {}
+        try { payload = await response.json() } catch {}
+        throw new Error(payload?.error?.message ?? payload?.error ?? `HTTP ${response.status}`)
+      }
+      const url = URL.createObjectURL(await response.blob())
+      const anchor = document.createElement('a')
+      anchor.href = url
+      anchor.download = filename
+      anchor.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    }
+
+    async function waitForJob(jobId) {
+      const deadline = Date.now() + 10 * 60 * 1000
+      while (Date.now() < deadline) {
+        const job = await studioApi(`/api/jobs/${encodeURIComponent(jobId)}`)
+        if (job.status === 'succeeded') return job.result
+        if (job.status === 'failed' || job.status === 'cancelled') {
+          throw new Error(job.error?.message ?? job.error?.fix ?? `Job ${job.status}`)
+        }
+        await new Promise(resolve => setTimeout(resolve, 900))
+      }
+      throw new Error('SkillMergeStudio task timed out')
     }
 
     function download(name, contents, type) {
@@ -379,6 +488,13 @@ window.__ModuleLoader__.load({
               h('span', null, label)))),
           h('div', { className: 'dsm-toolbar' },
             h('div', { className: 'dsm-tabs', role: 'tablist' },
+                h('button', {
+                  className: `dsm-tab${tab === 'studio' ? ' active' : ''}`,
+                  type: 'button',
+                  role: 'tab',
+                  'aria-selected': tab === 'studio',
+                  onClick: () => setTab('studio'),
+                }, t('studio')),
               h('button', {
                 className: `dsm-tab${tab === 'skills' ? ' active' : ''}`,
                 type: 'button',
@@ -401,14 +517,14 @@ window.__ModuleLoader__.load({
               onChange: event => setQuery(event.target.value),
               'aria-label': t('search'),
             }),
-            h('button', {
+            tab !== 'studio' ? h('button', {
               type: 'button',
               className: 'dsm-btn primary',
               disabled: busy,
               onClick: () => openEditor(tab === 'skills' ? 'skill' : 'plugin'),
-            }, tab === 'skills' ? `＋ ${t('addSkill')}` : `＋ ${t('addPlugin')}`)),
+            }, tab === 'skills' ? `＋ ${t('addSkill')}` : `＋ ${t('addPlugin')}`) : null),
           error ? h('div', { className: 'dsm-error', role: 'alert' }, error) : null,
-          h('section', { className: 'dsm-grid', 'aria-live': 'polite' },
+          tab === 'studio' ? h(EngineStudio, { t }) : h('section', { className: 'dsm-grid', 'aria-live': 'polite' },
             catalog === null && !error
               ? h('div', { className: 'dsm-loading' }, t('loading'))
               : visible.length === 0
@@ -418,9 +534,193 @@ window.__ModuleLoader__.load({
                 : visible.map(item => tab === 'skills'
                   ? h(SkillCard, { key: item.id, item, t, busy, onEdit: () => openEditor('skill', item), onDelete: () => remove('skill', item.id), onToggle: () => toggleSkill(item), onCopy: () => copySkill(item) })
                   : h(PluginCard, { key: item.id, item, t, busy, onEdit: () => openEditor('plugin', item), onDelete: () => remove('plugin', item.id) }))),
-          h('div', { className: 'dsm-note' }, tab === 'skills' ? t('skillNote') : t('pluginNote')),
+          tab !== 'studio' ? h('div', { className: 'dsm-note' }, tab === 'skills' ? t('skillNote') : t('pluginNote')) : null,
           notice ? h('div', { className: 'dsm-toast', role: 'status' }, notice) : null),
         editor ? h(EditorDialog, { editor, t, busy, onClose: () => { setEditor(null); setError('') }, onSave: save }) : null)
+    }
+
+    function EngineStudio({ t }) {
+      const [skills, setSkills] = useState([])
+      const [platforms, setPlatforms] = useState([])
+      const [roots, setRoots] = useState('')
+      const [name, setName] = useState('merged-skill')
+      const [selected, setSelected] = useState([])
+      const [platform, setPlatform] = useState('prompt-only')
+      const [status, setStatus] = useState('loading')
+      const [message, setMessage] = useState(t('engineStarting'))
+      const [error, setError] = useState('')
+      const [preview, setPreview] = useState(null)
+      const [artifactId, setArtifactId] = useState('')
+      const [working, setWorking] = useState(false)
+
+      const refresh = async () => {
+        setWorking(true)
+        setError('')
+        try {
+          const [health, skillPage, platformList] = await Promise.all([
+            studioApi('/api/health'),
+            studioApi('/api/skills?limit=200'),
+            studioApi('/api/platforms'),
+          ])
+          setSkills(skillPage.items ?? [])
+          const options = (platformList.items ?? []).filter(item => item.id === 'prompt-only' || item.id === 'generic')
+          setPlatforms(options)
+          setPlatform(current => options.some(item => item.id === current) ? current : (options[0]?.id ?? 'prompt-only'))
+          setStatus('ready')
+          setMessage(`${t('engineReady')} · v${health.version}`)
+        } catch (reason) {
+          setStatus('error')
+          setError(String(reason?.message ?? reason))
+          setMessage(t('engineUnavailable'))
+        } finally {
+          setWorking(false)
+        }
+      }
+
+      useEffect(() => { void refresh() }, [])
+
+      const runScan = async () => {
+        const scanRoots = roots.split(/\r?\n/).map(root => root.trim()).filter(Boolean)
+        if (scanRoots.length === 0) {
+          setError(t('scanRequired'))
+          return
+        }
+        setWorking(true)
+        setError('')
+        setMessage(t('scanQueued'))
+        try {
+          const queued = await studioApi('/api/scan', 'POST', { roots: scanRoots })
+          await waitForJob(queued.job_id)
+          await refresh()
+        } catch (reason) {
+          setError(String(reason?.message ?? reason))
+        } finally {
+          setWorking(false)
+        }
+      }
+
+      const toggleSelected = id => setSelected(current => (
+        current.includes(id) ? current.filter(item => item !== id) : [...current, id]
+      ))
+
+      const mergePayload = {
+        sources: selected,
+        name: name.trim() || 'merged-skill',
+        strategy: 'keep-all',
+        platform: 'generic',
+      }
+
+      const runPreview = async () => {
+        if (selected.length === 0) {
+          setError(t('mergeRequired'))
+          return
+        }
+        setWorking(true)
+        setError('')
+        try {
+          setPreview(await studioApi('/api/preview', 'POST', mergePayload))
+          setMessage(t('previewReady'))
+        } catch (reason) {
+          setError(String(reason?.message ?? reason))
+        } finally {
+          setWorking(false)
+        }
+      }
+
+      const runMerge = async () => {
+        if (selected.length === 0) {
+          setError(t('mergeRequired'))
+          return
+        }
+        setWorking(true)
+        setError('')
+        setArtifactId('')
+        setMessage(t('mergeQueued'))
+        try {
+          const queued = await studioApi('/api/merge', 'POST', mergePayload)
+          const result = await waitForJob(queued.job_id)
+          setArtifactId(result.artifact_id ?? '')
+          setMessage(t('mergeQueued'))
+          setPreview(null)
+        } catch (reason) {
+          setError(String(reason?.message ?? reason))
+        } finally {
+          setWorking(false)
+        }
+      }
+
+      const runExport = async () => {
+        if (!artifactId) return
+        setWorking(true)
+        setError('')
+        setMessage(t('exportQueued'))
+        try {
+          const queued = await studioApi('/api/export', 'POST', {
+            artifact_id: artifactId,
+            platform,
+            mode: 'download',
+            profile: 'deepseek',
+            length_mode: 'compact',
+          })
+          const result = await waitForJob(queued.job_id)
+          await studioDownload(result.download_url, `${result.name || name}-deepseek.zip`)
+          setMessage(t('exportQueued'))
+        } catch (reason) {
+          setError(String(reason?.message ?? reason))
+        } finally {
+          setWorking(false)
+        }
+      }
+
+      return h('section', { className: 'dsm-studio' },
+        h('div', { className: 'dsm-studio-head' },
+          h('div', null,
+            h('h3', null, t('studio')),
+            h('p', null, status === 'loading' ? t('engineStarting') : message)),
+          h('button', { className: 'dsm-btn', type: 'button', disabled: working, onClick: () => void refresh() }, t('refreshSkills'))),
+        status === 'error'
+          ? h('div', { className: 'dsm-error', role: 'alert' }, error || t('engineUnavailable'))
+          : h(Fragment, null,
+            h('label', { className: 'dsm-field' }, t('scanRoots'),
+              h('textarea', {
+                value: roots,
+                rows: 2,
+                placeholder: 'C:\\Users\\you\\skills',
+                onChange: event => setRoots(event.target.value),
+              })),
+            h('div', { className: 'dsm-studio-actions' },
+              h('button', { className: 'dsm-btn primary', type: 'button', disabled: working || status !== 'ready', onClick: () => void runScan() }, t('scan')),
+              h('span', { className: 'dsm-status enabled' }, `${skills.length} ${t('skills')}`)),
+            h('div', { className: 'dsm-studio-skills' },
+              skills.length === 0
+                ? h('div', { className: 'dsm-empty' }, h('strong', null, t('noEngineSkills')))
+                : skills.map(skill => h('label', { className: 'dsm-studio-skill', key: skill.id },
+                  h('input', {
+                    type: 'checkbox',
+                    checked: selected.includes(skill.id),
+                    onChange: () => toggleSelected(skill.id),
+                    disabled: working,
+                  }),
+                  h('span', null,
+                    h('strong', null, skill.name || skill.id),
+                    h('small', null, skill.description || skill.path))))),
+            h('div', { className: 'dsm-studio-merge' },
+              h('label', { className: 'dsm-field' }, t('mergeName'),
+                h('input', { value: name, onChange: event => setName(event.target.value), maxLength: 120 })),
+              h('label', { className: 'dsm-field' }, t('platform'),
+                h('select', { value: platform, onChange: event => setPlatform(event.target.value) },
+                  platforms.filter(item => item.id === 'prompt-only' || item.id === 'generic').map(item =>
+                    h('option', { value: item.id, key: item.id }, item.label)))),
+              h('div', { className: 'dsm-studio-actions' },
+                h('span', { className: 'dsm-muted' }, `${t('selected')}: ${selected.length} ${t('sourceCount')}`),
+                h('button', { className: 'dsm-btn', type: 'button', disabled: working || selected.length === 0, onClick: () => void runPreview() }, t('previewMerge')),
+                h('button', { className: 'dsm-btn primary', type: 'button', disabled: working || selected.length === 0, onClick: () => void runMerge() }, t('createMerge')),
+                artifactId ? h('button', { className: 'dsm-btn', type: 'button', disabled: working, onClick: () => void runExport() }, t('exportDeepSeek')) : null)),
+            preview ? h('div', { className: 'dsm-preview' },
+              h('strong', null, t('previewReady')),
+              h('span', null, `${t('sections')}: ${preview.chapters?.length ?? 0}`),
+              h('span', null, `${t('warnings')}: ${preview.warnings?.length ?? 0}`)) : null),
+        error && status !== 'error' ? h('div', { className: 'dsm-error', role: 'alert' }, error) : null)
     }
 
     function SkillCard({ item, t, busy, onEdit, onDelete, onToggle, onCopy }) {
