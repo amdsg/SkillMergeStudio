@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A DSH desktop plugin for organizing skills and plugin references.",
+  "description": "Run SkillMergeStudio skill scanning, merging and DeepSeek export in DSH.",
   "main": "./index.js",
   "files": [
-    "catalog/dsh-plugin.json",
+    "catalog/",
     "index.js",
     "client.js",
-    "src/"
+    "src/",
+    "scripts/",
+    ".engine-bundle/"
   ],
   "dsh": {
     "client": {
@@ -19,6 +21,8 @@
     }
   },
   "scripts": {
+    "prepack": "node scripts/package-engine.mjs",
+    "pack:check": "npm pack --dry-run",
     "test": "node --test"
   },
   "engines": {

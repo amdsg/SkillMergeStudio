@@ -1,6 +1,6 @@
 # DSH Skill Manager
 
-A separate DSH desktop plugin for keeping a local Skill library and a catalog of plugin references. It does not modify SkillMergeStudio.
+A standalone DSH desktop plugin that runs the SkillMergeStudio engine and adds a native Skill management page to DSH settings. The original desktop/web application remains unchanged.
 
 ## What it does
 
@@ -8,17 +8,20 @@ A separate DSH desktop plugin for keeping a local Skill library and a catalog of
 - Keep plugin name, summary, tags, review status, and source URL in a separate catalog.
 - Import individual `SKILL.md` files or a JSON backup; export the catalog as JSON.
 - Store data in `$DSH_HOME/data/dsh-skill-manager/catalog.json`, or `~/.dsh/data/dsh-skill-manager/catalog.json` when `DSH_HOME` is not set.
+- Launch the original SkillMergeStudio Python engine inside the DSH plugin lifecycle and proxy its scan, skill-list, category, platform, merge-preview, merge, job, and history APIs.
+- Keep engine data separate under `$DSH_HOME/data/skillmerge-studio`.
 
-The plugin catalog is informational only: it does not install, enable, or modify other DSH plugins. Skills are not automatically injected into model requests or executed.
+The plugin catalog remains informational only: it does not install, enable, or modify other DSH plugins. Skills are not automatically injected into model requests or executed. The packaged plugin requires Python 3.9+ on the desktop.
 
 ## Package layout
 
 - `catalog/dsh-plugin.json` — DSH plugin manifest.
 - `index.js` — registers the authenticated local catalog API with the DSH host.
 - `client.js` — contributes the management page to DSH settings.
-- `src/` — bounded JSON API and atomic local catalog storage.
+- `src/` — DSH API, local catalog storage, and a supervised Python engine.
+- `.engine-bundle/` — generated self-contained copy of SkillMergeStudio's Python modules, web assets, and platform definitions, included in npm packages.
 
-The plugin only registers an authenticated `webServer` route and a settings section. It makes no outbound network requests and declares no additional permissions.
+The plugin registers an authenticated `webServer` route and a settings section. The Python engine binds only to `127.0.0.1`; the plugin proxies only an explicit allowlist of the engine's application API paths.
 
 ## Development
 
@@ -26,10 +29,12 @@ From this directory:
 
 ```bash
 npm test
+node scripts/package-engine.mjs
 node --check index.js
+node --check src/engine.js
 node --check src/api.js
 node --check src/store.js
 node --check client.js
 ```
 
-The client expects the DSH web shell's `react`, `slots`, and `locale` services. Install and run it using the DSH plugin loader for the target DSH build.
+`npm pack` automatically bundles the engine from the neighboring `project/` source tree, producing a self-contained DSH plugin package. The client expects DSH's `react`, `slots`, and `locale` services. Installation and runtime loading still depend on the target DSH build's plugin loader.

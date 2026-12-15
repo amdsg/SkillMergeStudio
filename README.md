@@ -54,6 +54,20 @@ SKILLMERGE_DATA_DIR=D:\SkillMergeData python server.py
 
 启动后打开终端提示的本地地址（`http://127.0.0.1:<port>/`）。
 
+## DSH 桌面插件版
+
+`project/dsh-skill-manager/` 提供 DSH 插件入口与原生设置页，并在 DSH 插件生命周期内启动 SkillMergeStudio 本地引擎。可在 DSH 内扫描技能、查看技能列表、预览/合并技能，并将合并结果导出为 DeepSeek 风格技能包。原有桌面/Web 入口保持独立。
+
+插件包会在打包时自动携带 Python 引擎、平台规则和 Web 静态资源；DSH 所在电脑需安装 Python 3.9+。技能索引与合并产物存放在 `$DSH_HOME/data/skillmerge-studio/`（未设置 `DSH_HOME` 时使用 `~/.dsh/data/skillmerge-studio/`）。
+
+```bash
+cd project/dsh-skill-manager
+npm test
+npm pack
+```
+
+当前仓库已验证插件包构建和引擎扫描→合并→DeepSeek 导出流程；实际 DSH 桌面端加载仍需在目标 DSH 版本中验收。
+
 ## CLI
 
 ```bash
